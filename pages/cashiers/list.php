@@ -23,35 +23,34 @@ include '../../includes/header.php';
                 <tr>
                     <th>ID</th>
                     <th>Nama</th>
-                    <th>Shift</th>
                     <th>No. HP</th>
+                    <th>Alamat</th>
                     <th>Status</th>
                     <th>Aksi</th>
                 </tr>
             </thead>
             <tbody>
+                <?php
+                include_once '../../config/config.php';
+                $counter = 1;
+                $sql = "SELECT * FROM tabel_kasir";
+                $result = mysqli_query($conn, $sql);
+                while ($row = mysqli_fetch_assoc($result)) {
+                ?>
                 <tr>
-                    <td>KSR001</td>
-                    <td>Andi Pratama</td>
-                    <td>Pagi</td>
-                    <td>0812-3456-7890</td>
+                    <th scope="row"><?= $counter++ ?></th>
+                    <td><?= $row["nama_kasir"] ?></td>
+                    <td><?= $row["no_telp"] ?></td>
+                    <td><?= $row["alamat"] ?></td>
                     <td><span class="badge badge-green">Aktif</span></td>
                     <td class="action-row">
                         <a class="btn btn-muted" href="<?= app_url('pages/cashiers/edit.php'); ?>">Edit</a>
                         <a class="btn btn-danger" href="#">Hapus</a>
                     </td>
                 </tr>
-                <tr>
-                    <td>KSR002</td>
-                    <td>Siti Aminah</td>
-                    <td>Siang</td>
-                    <td>0813-2222-1100</td>
-                    <td><span class="badge badge-green">Aktif</span></td>
-                    <td class="action-row">
-                        <a class="btn btn-muted" href="<?= app_url('pages/cashiers/edit.php'); ?>">Edit</a>
-                        <a class="btn btn-danger" href="#">Hapus</a>
-                    </td>
-                </tr>
+                <?php
+                }
+                ?>
             </tbody>
         </table>
     </div>

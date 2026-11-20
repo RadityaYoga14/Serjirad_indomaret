@@ -7,49 +7,27 @@ include '../../includes/header.php';
 
 <section class="form-panel">
     <div class="panel-header">
-        <div>
-            <h2 class="panel-title">Form produk baru</h2>
-            <p class="panel-copy">Isi data tampilan dulu. Proses simpan bisa kamu sambungkan nanti.</p>
-        </div>
+        <div><h2 class="panel-title">Form produk baru</h2></div>
     </div>
 
-    <form action="#" method="post">
+    <form action="<?= app_url('process/products_process.php'); ?>" method="post">
+        <input type="hidden" name="action" value="add">
         <div class="form-grid">
             <div class="form-field">
-                <label for="product_code">Kode produk</label>
-                <input class="form-control" id="product_code" name="product_code" type="text" placeholder="PRD004">
+                <label for="id_produk">Kode produk (angka)</label>
+                <input class="form-control" id="id_produk" name="id_produk" type="number" min="1" required placeholder="4">
             </div>
             <div class="form-field">
-                <label for="product_name">Nama produk</label>
-                <input class="form-control" id="product_name" name="product_name" type="text" placeholder="Nama produk">
+                <label for="nama_produk">Nama produk</label>
+                <input class="form-control" id="nama_produk" name="nama_produk" type="text" maxlength="30" required placeholder="Nama produk">
             </div>
             <div class="form-field">
-                <label for="category">Kategori</label>
-                <select class="form-select" id="category" name="category">
-                    <option>Minuman</option>
-                    <option>Makanan</option>
-                    <option>Kebutuhan harian</option>
-                </select>
+                <label for="harga">Harga</label>
+                <input class="form-control" id="harga" name="harga" type="number" min="0" required placeholder="0">
             </div>
             <div class="form-field">
-                <label for="price">Harga</label>
-                <input class="form-control" id="price" name="price" type="number" placeholder="0">
-            </div>
-            <div class="form-field">
-                <label for="stock">Stok</label>
-                <input class="form-control" id="stock" name="stock" type="number" placeholder="0">
-            </div>
-            <div class="form-field">
-                <label for="status">Status</label>
-                <select class="form-select" id="status" name="status">
-                    <option>Aktif</option>
-                    <option>Stok menipis</option>
-                    <option>Tidak aktif</option>
-                </select>
-            </div>
-            <div class="form-field full">
-                <label for="description">Catatan</label>
-                <textarea class="form-control" id="description" name="description" placeholder="Catatan produk"></textarea>
+                <label for="diskon">Diskon</label>
+                <input class="form-control" id="diskon" name="diskon" type="text" maxlength="10" required placeholder="0">
             </div>
         </div>
         <div class="form-actions">

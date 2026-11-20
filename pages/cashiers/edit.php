@@ -16,24 +16,20 @@ include '../../includes/header.php';
     <form action="#" method="post">
         <div class="form-grid">
             <div class="form-field">
-                <label for="cashier_id">ID kasir</label>
-                <input class="form-control" id="cashier_id" name="cashier_id" type="text" value="KSR001">
+                <label for="id_kasir">Id Kasir</label>
+                <input class="form-control" id="id_kasir" name="id_kasir" type="text" placeholder="Nama lengkap">
             </div>
             <div class="form-field">
-                <label for="cashier_name">Nama kasir</label>
-                <input class="form-control" id="cashier_name" name="cashier_name" type="text" value="Andi Pratama">
+                <label for="nama_kasir">Nama kasir</label>
+                <input class="form-control" id="nama_kasir" name="nama_kasir" type="text" placeholder="Nama lengkap">
             </div>
             <div class="form-field">
-                <label for="shift">Shift</label>
-                <select class="form-select" id="shift" name="shift">
-                    <option selected>Pagi</option>
-                    <option>Siang</option>
-                    <option>Malam</option>
-                </select>
+                <label for="no_telp">No. HP</label>
+                <input class="form-control" id="no_telp" name="no_telp" type="tel" placeholder="08xx-xxxx-xxxx">
             </div>
-            <div class="form-field">
-                <label for="phone">No. HP</label>
-                <input class="form-control" id="phone" name="phone" type="tel" value="0812-3456-7890">
+            <div class="form-field full">
+                <label for="alamat">Alamat</label>
+                <textarea class="form-control" id="alamat" name="alamat" placeholder="Alamat kasir"></textarea>
             </div>
         </div>
         <div class="form-actions">

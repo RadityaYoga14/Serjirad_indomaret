@@ -7,33 +7,23 @@ include '../../includes/header.php';
 
 <section class="form-panel">
     <div class="panel-header">
-        <div>
-            <h2 class="panel-title">Form donasi</h2>
-            <p class="panel-copy">Siapkan tampilan input donasi pelanggan.</p>
-        </div>
+        <div><h2 class="panel-title">Form donasi</h2></div>
     </div>
 
-    <form action="#" method="post">
+    <form action="<?= app_url('process/donations_process.php'); ?>" method="post">
+        <input type="hidden" name="action" value="add">
         <div class="form-grid">
             <div class="form-field">
-                <label for="donation_code">Kode donasi</label>
-                <input class="form-control" id="donation_code" name="donation_code" type="text" placeholder="DNS003">
+                <label for="id_donasi">Kode donasi (angka)</label>
+                <input class="form-control" id="id_donasi" name="id_donasi" type="number" min="1" required placeholder="3">
             </div>
             <div class="form-field">
-                <label for="customer_name">Nama pelanggan</label>
-                <input class="form-control" id="customer_name" name="customer_name" type="text" placeholder="Pelanggan Umum">
+                <label for="nama_donasi">Nama pelanggan</label>
+                <input class="form-control" id="nama_donasi" name="nama_donasi" type="text" maxlength="20" required placeholder="Pelanggan Umum">
             </div>
             <div class="form-field">
-                <label for="amount">Nominal</label>
-                <input class="form-control" id="amount" name="amount" type="number" placeholder="0">
-            </div>
-            <div class="form-field">
-                <label for="date">Tanggal</label>
-                <input class="form-control" id="date" name="date" type="date">
-            </div>
-            <div class="form-field full">
-                <label for="note">Catatan</label>
-                <textarea class="form-control" id="note" name="note" placeholder="Catatan donasi"></textarea>
+                <label for="harga_donasi">Nominal</label>
+                <input class="form-control" id="harga_donasi" name="harga_donasi" type="number" min="0" required placeholder="0">
             </div>
         </div>
         <div class="form-actions">

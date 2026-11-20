@@ -1,9 +1,9 @@
 <?php
 
 include '../config/config.php';
-echo $nama_kasir = $_POST["cashier_name"];
-echo $no_telp    = $_POST["phone"];
-echo $alamat     = $_POST["address"];
+echo $nama_kasir = $_POST["nama_kasir"];
+echo $no_telp    = $_POST["no_telp"];
+echo $alamat     = $_POST["alamat"];
 
 $hasil = mysqli_query($conn, "INSERT INTO tabel_kasir VALUES (NULL, '$nama_kasir', '$no_telp', '$alamat')");
 var_dump($hasil);
